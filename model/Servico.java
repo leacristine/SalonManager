@@ -32,8 +32,9 @@ public class Servico {
     public void setDescricao(String descricao) {
 
         if (descricao == null || descricao.trim().isEmpty()) {
+
             throw new IllegalArgumentException(
-                    "Descrição não pode ser vazia."
+                    "Descrição é obrigatória."
             );
         }
 
@@ -46,7 +47,9 @@ public class Servico {
 
     public void setValor(BigDecimal valor) {
 
-        if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
+        if (valor == null
+                || valor.compareTo(BigDecimal.ZERO) <= 0) {
+
             throw new IllegalArgumentException(
                     "Valor deve ser maior que zero."
             );
