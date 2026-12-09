@@ -1,6 +1,7 @@
 package br.com.salonmanager.dao;
 
 import br.com.salonmanager.connection.ConnectionFactory;
+import br.com.salonmanager.exception.NegocioException;
 import br.com.salonmanager.model.Cliente;
 
 import java.sql.*;
@@ -33,7 +34,10 @@ public class ClienteDaoImpl implements ClienteDao {
             System.out.println("Cliente cadastrado com sucesso.");
 
         } catch (SQLException e) {
-            e.printStackTrace();
+
+            throw new NegocioException(
+                    "Erro ao cadastrar cliente."
+            );
         }
     }
 
@@ -42,11 +46,11 @@ public class ClienteDaoImpl implements ClienteDao {
 
         String sql = """
                 UPDATE cliente
-                   SET nome = ?,
-                       telefone = ?,
-                       email = ?,
-                       observacao = ?
-                 WHERE id = ?
+                SET nome = ?,
+                    telefone = ?,
+                    email = ?,
+                    observacao = ?
+                WHERE id = ?
                 """;
 
         try (
@@ -63,11 +67,14 @@ public class ClienteDaoImpl implements ClienteDao {
             stmt.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
+
+            throw new NegocioException(
+                    "Erro ao atualizar cliente."
+            );
         }
     }
 
-
+    @Override
     public void excluir(Integer id) {
 
         String sql = "DELETE FROM cliente WHERE id = ?";
@@ -82,7 +89,10 @@ public class ClienteDaoImpl implements ClienteDao {
             stmt.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
+
+            throw new NegocioException(
+                    "Erro ao excluir cliente."
+            );
         }
     }
 
@@ -112,7 +122,10 @@ public class ClienteDaoImpl implements ClienteDao {
             }
 
         } catch (SQLException e) {
-            e.printStackTrace();
+
+            throw new NegocioException(
+                    "Erro ao buscar cliente."
+            );
         }
 
         return null;
@@ -145,7 +158,10 @@ public class ClienteDaoImpl implements ClienteDao {
             }
 
         } catch (SQLException e) {
-            e.printStackTrace();
+
+            throw new NegocioException(
+                    "Erro ao listar clientes."
+            );
         }
 
         return clientes;
