@@ -12,9 +12,9 @@ public abstract class Pessoa {
 
     public Pessoa(Integer id, String nome, String telefone, String email) {
         this.id = id;
-        this.nome = nome;
-        this.telefone = telefone;
-        this.email = email;
+        setNome(nome);
+        setTelefone(telefone);
+        setEmail(email);
     }
 
     public Integer getId() {
@@ -22,6 +22,13 @@ public abstract class Pessoa {
     }
 
     public void setId(Integer id) {
+
+        if (id != null && id <= 0) {
+            throw new IllegalArgumentException(
+                    "ID inválido."
+            );
+        }
+
         this.id = id;
     }
 
@@ -32,7 +39,10 @@ public abstract class Pessoa {
     public void setNome(String nome) {
 
         if (nome == null || nome.trim().isEmpty()) {
-            throw new IllegalArgumentException("Nome não pode ser vazio.");
+
+            throw new IllegalArgumentException(
+                    "Nome é obrigatório."
+            );
         }
 
         this.nome = nome;
@@ -43,6 +53,14 @@ public abstract class Pessoa {
     }
 
     public void setTelefone(String telefone) {
+
+        if (telefone == null || telefone.trim().isEmpty()) {
+
+            throw new IllegalArgumentException(
+                    "Telefone é obrigatório."
+            );
+        }
+
         this.telefone = telefone;
     }
 
@@ -51,16 +69,14 @@ public abstract class Pessoa {
     }
 
     public void setEmail(String email) {
-        this.email = email;
-    }
 
-    @Override
-    public String toString() {
-        return "Pessoa{" +
-                "id=" + id +
-                ", nome='" + nome + '\'' +
-                ", telefone='" + telefone + '\'' +
-                ", email='" + email + '\'' +
-                '}';
+        if (email == null || email.trim().isEmpty()) {
+
+            throw new IllegalArgumentException(
+                    "E-mail é obrigatório."
+            );
+        }
+
+        this.email = email;
     }
 }
